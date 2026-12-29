@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dfe8f1">
+<title>Smart Home</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 9l3 17h20l3-17c-4 4-7 0-13 0S7 13 3 9z' fill='none' stroke='%231748c7' stroke-width='3' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <strong>Smart Home</strong>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="t-laundry" aria-controls="laundry" aria-selected="true">Laundry</button>
+    <button role="tab" id="t-kitchen" aria-controls="kitchen" aria-selected="false" tabindex="-1">Kitchen</button>
+  </nav>
+</header>
+
+<main>
+  <section id="laundry" role="tabpanel" aria-labelledby="t-laundry">
+    <div class="intro">
+      <h1>Sort your laundry from a photo</h1>
+      <p>Spread the dirty clothes on the floor or bed without overlapping them. Get everything clearly in one shot.</p>
+      <label class="btn primary" for="photo">Upload photo</label>
+      <input id="photo" class="sr" type="file" accept="image/jpeg,image/png,image/webp">
+      <p class="fine">Your photo is analyzed on this computer. It is not uploaded or stored.</p>
+    </div>
+    <p id="l-status" class="status" role="status"></p>
+    <div class="work">
+      <div class="left">
+        <figure id="frame" hidden><img id="preview" alt="The laundry photo you uploaded"><div id="dots"></div></figure>
+        <p id="warning" class="warn" hidden></p>
+        <h2>Items</h2>
+        <p id="i-empty" class="empty">No items yet. Upload a photo or add one by hand.</p>
+        <ul id="items"></ul>
+        <button id="add" class="btn">Add item by hand</button>
+      </div>
+      <div class="right">
+        <h2 id="p-title">Washing plan</h2>
+        <p id="p-empty" class="empty">Your plan appears here once you add items.</p>
+        <ol id="loads"></ol>
+        <p id="p-note" class="fine" hidden>If a garment's own care label says something different, follow the label.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kitchen" role="tabpanel" aria-labelledby="t-kitchen" hidden>
+    <div class="work">
+      <div class="left">
+        <h1>What's in your freezer?</h1>
+        <form id="f-form" class="row">
+          <label class="grow">Ingredient<input id="f-name" maxlength="80" placeholder="500 g ground beef" required></label>
+          <label>Frozen on<input id="f-date" type="date"></label>
+          <button class="btn">Add</button>
+        </form>
+        <ul id="freezer"></ul>
+        <p id="f-empty" class="empty">Your list is empty. Add your first ingredient and this device will remember it.</p>
+        <label class="block">Preferences (optional)<input id="request" maxlength="300" placeholder="Serves 4, under 30 minutes"></label>
+        <button id="cook" class="btn primary" disabled>What can I cook?</button>
+        <form id="q-form" class="tip">
+          <h2>Ask for a kitchen tip</h2>
+          <label class="block">Your question<input id="question" minlength="3" maxlength="500" placeholder="How do I make frozen bread taste fresh?" required></label>
+          <button class="btn">Ask</button>
+          <p id="answer" class="answer" role="status"></p>
+        </form>
+      </div>
+      <div class="right">
+        <h2>Meal ideas</h2>
+        <p id="k-status" class="status" role="status"></p>
+        <p id="k-empty" class="empty">List what's in your freezer to see three ideas here.</p>
+        <div id="recipes"></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
