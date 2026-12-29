@@ -1,5 +1,7 @@
 # Smart Home
 
+> **Status:** early version. Photo recognition has not been tested with the real model yet. Adding items by hand, the washing plan and the kitchen section work.
+
 - **Laundry:** Upload a photo of your dirty clothes. The items are identified and sorted into loads, each with a program, temperature, spin speed and detergent. Correct any misidentified item and the plan is recalculated.
 - **Kitchen:** List what's in your freezer and get three meal ideas. You can also ask short kitchen questions.
 
